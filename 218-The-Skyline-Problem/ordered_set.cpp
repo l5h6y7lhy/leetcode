@@ -30,8 +30,8 @@ public:
         vector<vector<int>> result;
 
         for (int i = 0; i < buildings.size(); i++) {
-            r.insert(Event(buildings[i][0], buildings[i][2], true));
-            r.insert(Event(buildings[i][1], buildings[i][2], false));
+            r.emplace(buildings[i][0], buildings[i][2], true);
+            r.emplace(buildings[i][1], buildings[i][2], false);
         }
 
         for (auto i = r.begin(); i != r.end(); ++i) {
