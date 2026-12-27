@@ -4,11 +4,11 @@ public:
         int val, key;
         LRUnode *prev, *next;
 
-        LRUnode(int v, int k, LRUnode* p, LRUnode* n) {
+        LRUnode(int& v, int& k) {
             val = v;
             key = k;
-            prev = p;
-            next = n;
+            prev = NULL;
+            next = NULL;
         }
     };
 
@@ -32,7 +32,7 @@ public:
         }
 
         if (count > 0) {
-            LRUnode* c = new LRUnode(value, key, tail, NULL);
+            LRUnode* c = new LRUnode(value, key);
             count--;
             buildTail(c);
             r[key] = c;
@@ -62,8 +62,8 @@ private:
 
         LRUnode* p = c->prev;
 
-        if (p) {p->next = c->next;}
-        else {head = c->next;}
+        if (p) {p->next = n;}
+        else {head = n;}
 
         n->prev = p;
         buildTail(c);
